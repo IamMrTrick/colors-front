@@ -1,0 +1,103 @@
+/* ThemeSelector Component Styles - CSS Modules */
+
+.themeSelector {
+  margin-bottom: var(--spacing-lg);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.themesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.themeOption {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--background-color);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.themeOption:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.themeOptionSelected {
+  border-color: var(--primary-color);
+  background: rgba(59, 130, 246, 0.05);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+.themeIcon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  color: var(--primary-color);
+}
+
+.themeInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.themeName {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.themeDescription {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  .themeDescription {
+    color: #aaa;
+  }
+  
+  .themeIcon {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .themesGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .themeOption {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .themeIcon {
+    width: 60px;
+    height: 60px;
+    font-size: 2.5rem;
+  }
+}
